@@ -31,3 +31,35 @@ Tìm kiếm payload khai thác Mako SSTI và đọc flag
 `${open("/flag.txt").read()}`
 
 ![alt text](image-5.png)
+
+# White box
+
+Đoạn code 
+
+```py
+def generate_render(converted_fonts):
+    result = '''
+        <tr>
+            <td>{0}</td>
+        </tr>
+        
+        <tr>
+            <td>{1}</td>
+        </tr>
+        
+        <tr>
+            <td>{2}</td>
+        </tr>
+        
+        <tr>
+            <td>{3}</td>
+        </tr>
+
+    '''.format(*converted_fonts)
+    
+    return Template(result).render()
+```
+
+![alt text](image-6.png)
+
+Và vị trí file flag
